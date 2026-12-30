@@ -34,6 +34,14 @@ Depois de publicar, o domínio próprio é configurado em Project → Settings �
 3. **Logos:** as imagens foram capturadas dos sites em resolução de tela. Se houver os originais em vetor (SVG), substitua os arquivos em `assets/`.
 4. **Imagem de compartilhamento:** não há `og:image`. Para o link aparecer com imagem no WhatsApp e no LinkedIn, adicione uma imagem de 1200×630 e a tag correspondente no `<head>`.
 
+## Animações
+
+- Abertura: o título entra em sequência e a palavra "privilégio" é riscada.
+- Rolagem: os blocos aparecem conforme entram na tela.
+- Sistemas: as telas inclinam em 3D com a rolagem e acompanham o mouse no computador.
+
+Tudo fica no fim do `<style>` (bloco "Movimento") e no fim do `<script>` do `index.html`. Para quem ativou "reduzir movimento" no sistema, ou sem JavaScript, o site aparece estático e completo.
+
 ## Fontes
 
 Plus Jakarta Sans, DM Sans e Montserrat são carregadas do Google Fonts.
