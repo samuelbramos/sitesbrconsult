@@ -1,0 +1,39 @@
+# SBR Consult — site institucional
+
+Site estático (HTML + CSS + um pouco de JavaScript), sem etapa de build. Basta publicar a pasta como está.
+
+## Arquivos
+
+- `index.html` — a página inteira (estilos e script estão dentro dela)
+- `assets/constrools-logo.png` — logo do Constrools (versão para fundo escuro)
+- `assets/soubarbeiro-simbolo.png` — símbolo do SouBarbeiro
+- `assets/favicon.svg` — ícone da aba do navegador
+- `vercel.json` — URLs limpas e cache das imagens
+
+## Como subir na Vercel
+
+**Opção 1 — arrastar (mais rápida):** abra https://vercel.com/drop e arraste esta pasta (ou o .zip). Como o `index.html` está na raiz, ele vira a página inicial.
+
+**Opção 2 — linha de comando:**
+
+```bash
+npm i -g vercel
+cd pasta-do-site    # a pasta onde você descompactou o zip
+vercel          # cria o projeto e publica uma prévia
+vercel --prod   # publica em produção
+```
+
+**Opção 3 — Git:** suba esta pasta para um repositório (GitHub, GitLab ou Bitbucket) e importe em https://vercel.com/new. Em "Framework Preset" deixe "Other"; não há comando de build nem pasta de saída.
+
+Depois de publicar, o domínio próprio é configurado em Project → Settings → Domains.
+
+## O que ainda falta antes de divulgar
+
+1. **Formulário de contato:** hoje ele só copia a mensagem para a área de transferência (é uma demonstração). Para receber os contatos de verdade, ligue o formulário a um serviço de formulários, a um e-mail ou a um link de WhatsApp. O código fica no fim do `index.html`, no bloco `<script>`.
+2. **Telas dos sistemas:** as duas telas na seção "Nossos sistemas" são ilustrações. Vale trocar por capturas reais do Constrools e do SouBarbeiro.
+3. **Logos:** as imagens foram capturadas dos sites em resolução de tela. Se houver os originais em vetor (SVG), substitua os arquivos em `assets/`.
+4. **Imagem de compartilhamento:** não há `og:image`. Para o link aparecer com imagem no WhatsApp e no LinkedIn, adicione uma imagem de 1200×630 e a tag correspondente no `<head>`.
+
+## Fontes
+
+Plus Jakarta Sans, DM Sans e Montserrat são carregadas do Google Fonts.
