@@ -7,6 +7,7 @@ Site estático (HTML + CSS + um pouco de JavaScript), sem etapa de build. Basta 
 - `index.html` — a página inteira (estilos e script estão dentro dela)
 - `assets/constrools-logo.png` — logo do Constrools (versão para fundo escuro)
 - `assets/soubarbeiro-simbolo.png` — símbolo do SouBarbeiro
+- `assets/samuel-ramos.jpg` — foto do fundador (seção "Quem está por trás")
 - `assets/favicon.svg` — ícone da aba do navegador
 - `vercel.json` — URLs limpas e cache das imagens
 
