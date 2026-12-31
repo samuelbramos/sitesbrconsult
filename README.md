@@ -30,7 +30,7 @@ Depois de publicar, o domínio próprio é configurado em Project → Settings �
 
 ## O que ainda falta antes de divulgar
 
-1. **Formulário de contato:** hoje ele só copia a mensagem para a área de transferência (é uma demonstração). Para receber os contatos de verdade, ligue o formulário a um serviço de formulários, a um e-mail ou a um link de WhatsApp. O código fica no fim do `index.html`, no bloco `<script>`.
+1. **Formulário de contato:** já envia as mensagens por e-mail pelo Web3Forms, com a chave configurada no `index.html` (variável `CHAVE_WEB3FORMS`, no fim do arquivo). Depois de publicar, envie uma mensagem de teste pelo site; se não chegar, confira a caixa de spam. Para mudar o e-mail de destino, gere outra chave em https://web3forms.com e troque o valor da variável. O endereço de e-mail não aparece no site.
 2. **Telas dos sistemas:** as duas telas na seção "Nossos sistemas" são ilustrações. Vale trocar por capturas reais do Constrools e do SouBarbeiro.
 3. **Logos:** as imagens foram capturadas dos sites em resolução de tela. Se houver os originais em vetor (SVG), substitua os arquivos em `assets/`.
 4. **Imagem de compartilhamento:** não há `og:image`. Para o link aparecer com imagem no WhatsApp e no LinkedIn, adicione uma imagem de 1200×630 e a tag correspondente no `<head>`.

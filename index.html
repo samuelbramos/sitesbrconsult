@@ -210,8 +210,8 @@ img{max-width:100%}
 <label for="i-person">Seu nome</label><input id="i-person" name="person" autocomplete="name" placeholder="Como podemos chamar você?" required maxlength="120">
 <label for="i-email">Seu e-mail</label><input type="email" id="i-email" name="email" autocomplete="email" placeholder="voce@empresa.com" required maxlength="200">
 <label for="i-subject">O que você procura?</label><textarea id="i-subject" name="subject" rows="4" placeholder="Conte um pouco da sua ideia ou necessidade..." required maxlength="2500"></textarea>
-<button class="b bd" type="submit">Copiar mensagem ↗</button>
-<p style="font-size: 13px; line-height: 1.6; color: #4D5F75; margin-top: 16px">Esta demonstração prepara e copia sua mensagem. Para receber contatos diretamente, será necessário configurar um canal oficial da SBR Consult.</p>
+<button class="b bd" id="form-button" type="submit">Copiar mensagem ↗</button>
+<p id="form-note" style="font-size: 13px; line-height: 1.6; color: #4D5F75; margin-top: 16px">Esta demonstração prepara e copia sua mensagem. Para receber contatos diretamente, será necessário configurar um canal oficial da SBR Consult.</p>
 <p id="form-status" role="status" aria-live="polite" style="font-size: 14px; font-weight: 700; color: #1259C7; margin-top: 10px"></p>
 </form>
 </div>
@@ -227,18 +227,58 @@ img{max-width:100%}
 </main>
 <script>
 document.getElementById('year').textContent = new Date().getFullYear();
-document.getElementById('contact-form').addEventListener('submit', async function (e) {
-  e.preventDefault();
-  var d = new FormData(e.currentTarget);
-  var msg = 'SBR Consult — Novo contato\nNome: ' + d.get('person') + '\nEmail: ' + d.get('email') + '\nMensagem: ' + d.get('subject');
+/* Formulário de contato
+   As mensagens são enviadas por e-mail pelo Web3Forms, usando a chave abaixo.
+   Para mudar o e-mail de destino, gere outra chave em web3forms.com e troque aqui. */
+var CHAVE_WEB3FORMS = '5ff85f2f-9ce6-4654-9834-94bda790dbce';
+
+(function () {
+  var form = document.getElementById('contact-form');
   var status = document.getElementById('form-status');
-  try {
-    await navigator.clipboard.writeText(msg);
-    status.textContent = 'Mensagem copiada. Cole no seu canal de contato com a SBR Consult.';
-  } catch (err) {
-    status.textContent = 'Não foi possível copiar automaticamente. Copie o texto que você escreveu acima.';
+  var button = document.getElementById('form-button');
+  var note = document.getElementById('form-note');
+  var ligado = CHAVE_WEB3FORMS && CHAVE_WEB3FORMS.indexOf('COLE_SUA') !== 0;
+  if (ligado) {
+    button.textContent = 'Enviar mensagem ↗';
+    note.textContent = 'Sua mensagem vai direto para a equipe da SBR Consult.';
   }
-});
+  form.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var d = new FormData(form);
+    if (!ligado) {
+      var msg = 'SBR Consult — Novo contato\nNome: ' + d.get('person') + '\nEmail: ' + d.get('email') + '\nMensagem: ' + d.get('subject');
+      try {
+        await navigator.clipboard.writeText(msg);
+        status.textContent = 'Mensagem copiada. Cole no seu canal de contato com a SBR Consult.';
+      } catch (err) {
+        status.textContent = 'Não foi possível copiar automaticamente. Copie o texto que você escreveu acima.';
+      }
+      return;
+    }
+    button.disabled = true;
+    status.textContent = 'Enviando…';
+    try {
+      var resposta = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          access_key: CHAVE_WEB3FORMS,
+          subject: 'Novo contato pelo site da SBR Consult',
+          from_name: 'Site SBR Consult',
+          name: d.get('person'),
+          email: d.get('email'),
+          message: d.get('subject')
+        })
+      });
+      if (!resposta.ok) throw new Error('status ' + resposta.status);
+      status.textContent = 'Mensagem enviada. Obrigado! Retornamos em breve.';
+      form.reset();
+    } catch (err) {
+      status.textContent = 'Não foi possível enviar agora. Tente novamente em instantes.';
+    }
+    button.disabled = false;
+  });
+})();
 
 /* Movimento: entrada ao rolar e inclinação 3D das telas */
 (function () {
