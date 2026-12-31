@@ -39,6 +39,8 @@ Depois de publicar, o domínio próprio é configurado em Project → Settings �
 
 - Abertura: o título entra em sequência e a palavra "privilégio" é riscada.
 - Rolagem: os blocos aparecem conforme entram na tela.
+- Seções: cada uma abre com o colchete da marca e o número do capítulo (01 a 05).
+- Faixa: depois dos sistemas, as palavras do manifesto passam em uma faixa; ela pausa quando o mouse está em cima.
 - Sistemas: as telas inclinam em 3D com a rolagem e acompanham o mouse no computador.
 
 Tudo fica no fim do `<style>` (bloco "Movimento") e no fim do `<script>` do `index.html`. Para quem ativou "reduzir movimento" no sistema, ou sem JavaScript, o site aparece estático e completo.

@@ -45,7 +45,15 @@ img{max-width:100%}
 .ftag{position:absolute;padding:12px 16px;border-radius:12px;background:#fff;color:#0B1930;font:700 13px 'DM Sans',sans-serif;box-shadow:0 16px 36px rgba(0,0,0,.28);white-space:nowrap;transform:translateZ(60px)}
 .js [data-rv]{opacity:0;transform:translateY(32px);transition:opacity .8s cubic-bezier(.2,.75,.2,1) var(--d,0ms),transform .8s cubic-bezier(.2,.75,.2,1) var(--d,0ms)}
 .js [data-rv="card"]{transform:perspective(1400px) rotateX(10deg) translateY(48px);transform-origin:50% 100%}
-.js [data-rv="line"]{opacity:1;transform:scaleX(0);transform-origin:left;transition-duration:1.1s}
+.chap{margin:0}
+.js .chap-b{transform:scaleX(0);transform-origin:left;transition:transform .6s cubic-bezier(.2,.75,.2,1) .35s}
+.js .in .chap-b,.js .chap.in .chap-b{transform:scaleX(1)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.mq-wrap{overflow:hidden;background:#0B2445;color:#fff;padding:22px 0}
+.mq{display:flex;width:max-content;white-space:nowrap;font:800 clamp(22px,2.4vw,32px)/1.2 'Plus Jakarta Sans','DM Sans',sans-serif;letter-spacing:-.03em;word-spacing:.08em}
+.js .mq{animation:mq 38s linear infinite}
+.mq-wrap:hover .mq{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}
 .js [data-rv].in{opacity:1;transform:none}
 .js .strike{position:relative;display:inline-block;text-decoration:none!important;color:#fff!important;transition:color .5s 1.25s}
 .js .strike::after{content:"";position:absolute;left:-.03em;right:-.03em;top:56%;height:.08em;background:#49ADF1;transform:scaleX(0);transform-origin:left;transition:transform .6s cubic-bezier(.6,0,.2,1) .95s}
@@ -76,7 +84,7 @@ img{max-width:100%}
 </nav>
 </header>
 <section class="w" style="padding-top: 88px; padding-bottom: 72px">
-<p class="k" data-rv style="color: #85C8FF">Nosso manifesto</p>
+<p class="chap" data-rv style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px"><span aria-hidden="true" class="chap-b" style="width: 22px; height: 34px; border: 4px solid #49ADF1; border-left: 0; border-radius: 0 10px 10px 0"></span><span style="font: 800 28px/1 'Plus Jakarta Sans', 'DM Sans', sans-serif; letter-spacing: -0.04em; color: #fff">01</span><span class="k" style="color: #85C8FF">Nosso manifesto</span></p>
 <h1 style="font-size: clamp(46px, 7.8vw, 122px); line-height: 1.05; letter-spacing: -0.04em; word-spacing: 0.08em; margin-top: 28px"><span data-rv style="display: block; --d: 150ms">Um bom sistema não deveria ser um <span class="strike" style="color: #8FA2B8; text-decoration: line-through; text-decoration-color: #49ADF1; text-decoration-thickness: 0.08em">privilégio.</span></span> <span data-rv style="display: block; color: #9EE0FC; --d: 1500ms">Deveria ser uma oportunidade.</span></h1>
 <div data-rv style="--d: 1900ms; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 28px 56px; margin-top: 80px; padding-top: 28px; border-top: 1px solid #3A4C66">
 <p style="flex: 1 1 380px; max-width: 520px; font-size: 18px; line-height: 1.65; color: #C2CFDD">Democratizamos o acesso a sistemas de gestão para que boas ideias, pequenos negócios e grandes sonhos tenham espaço para crescer.</p>
@@ -87,7 +95,7 @@ img{max-width:100%}
 
 <section id="proposito" class="w" style="padding-top: 112px; padding-bottom: 112px; display: flex; flex-wrap: wrap; gap: 48px 80px">
 <div data-rv style="flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
-<p class="k">SBR Consult · Tecnologia com propósito</p>
+<p class="chap" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px"><span aria-hidden="true" class="chap-b" style="width: 22px; height: 34px; border: 4px solid #1583DC; border-left: 0; border-radius: 0 10px 10px 0"></span><span style="font: 800 28px/1 'Plus Jakarta Sans', 'DM Sans', sans-serif; letter-spacing: -0.04em; color: #0B1930">02</span><span class="k" style="color: #0B1930">SBR Consult · Tecnologia com propósito</span></p>
 <h2 style="font-size: clamp(46px, 6.4vw, 100px); line-height: 1.04; letter-spacing: -0.04em; word-spacing: 0.08em">O futuro digital é para <span style="color: #1468E8">todos.</span></h2>
 <p style="font-size: 17px; color: #56636F">Para quem empreende. Para quem faz acontecer.</p>
 </div>
@@ -99,10 +107,9 @@ img{max-width:100%}
 </section>
 
 <section id="sistemas">
-<div class="w"><div data-rv="line" role="separator" style="height: 1px; background: #0B1930"></div></div>
-<div class="w" data-rv style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px 56px; padding-top: 104px; padding-bottom: 48px">
+<div class="w" data-rv style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px 56px; padding-top: 48px; padding-bottom: 48px">
 <div style="flex: 1 1 480px; display: flex; flex-direction: column; gap: 20px">
-<p class="k">Nossos sistemas</p>
+<p class="chap" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px"><span aria-hidden="true" class="chap-b" style="width: 22px; height: 34px; border: 4px solid #1583DC; border-left: 0; border-radius: 0 10px 10px 0"></span><span style="font: 800 28px/1 'Plus Jakarta Sans', 'DM Sans', sans-serif; letter-spacing: -0.04em; color: #0B1930">03</span><span class="k" style="color: #0B1930">Nossos sistemas</span></p>
 <h2 style="font-size: clamp(38px, 4.8vw, 72px); line-height: 1.1; letter-spacing: -0.04em; word-spacing: 0.08em">Ideias que viram<br>ferramentas reais.</h2>
 </div>
 <p style="flex: 0 1 360px; font-size: 16px; line-height: 1.8; color: #56636F">Cada segmento tem seus próprios desafios. Por isso, criamos produtos que resolvem problemas concretos com simplicidade.</p>
@@ -163,16 +170,14 @@ img{max-width:100%}
 </article>
 
 </div>
-<div style="background: #0B2445; color: #fff">
-<div class="w" style="padding-top: 36px; padding-bottom: 36px; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px 48px">
-<p data-rv style="font: 800 clamp(22px, 2.4vw, 32px)/1.2 'Plus Jakarta Sans', sans-serif; letter-spacing: -0.04em; word-spacing: 0.08em">Tecnologia simples. Impacto de verdade.</p>
-<p class="k" data-rv style="--d: 150ms; color: #A3CAEB">Acessível · Intuitiva · Feita para crescer</p>
-</div>
+<div class="mq-wrap">
+<p class="sr">Tecnologia simples. Impacto de verdade. Acessível, intuitiva, feita para crescer.</p>
+<div class="mq" aria-hidden="true"><span style="padding-right: 0.3em">Tecnologia simples <span style="color: #49ADF1">·</span> Impacto de verdade <span style="color: #49ADF1">·</span> Acessível <span style="color: #49ADF1">·</span> Intuitiva <span style="color: #49ADF1">·</span> Feita para crescer <span style="color: #49ADF1">·</span> Tecnologia simples <span style="color: #49ADF1">·</span> Impacto de verdade <span style="color: #49ADF1">·</span> Acessível <span style="color: #49ADF1">·</span> Intuitiva <span style="color: #49ADF1">·</span> Feita para crescer <span style="color: #49ADF1">·</span> </span><span style="padding-right: 0.3em">Tecnologia simples <span style="color: #49ADF1">·</span> Impacto de verdade <span style="color: #49ADF1">·</span> Acessível <span style="color: #49ADF1">·</span> Intuitiva <span style="color: #49ADF1">·</span> Feita para crescer <span style="color: #49ADF1">·</span> Tecnologia simples <span style="color: #49ADF1">·</span> Impacto de verdade <span style="color: #49ADF1">·</span> Acessível <span style="color: #49ADF1">·</span> Intuitiva <span style="color: #49ADF1">·</span> Feita para crescer <span style="color: #49ADF1">·</span> </span></div>
 </div>
 </section>
 
 <section id="sobre" class="w" style="padding-top: 120px; padding-bottom: 120px">
-<p class="k" data-rv>Quem está por trás</p>
+<p class="chap" data-rv style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px"><span aria-hidden="true" class="chap-b" style="width: 22px; height: 34px; border: 4px solid #1583DC; border-left: 0; border-radius: 0 10px 10px 0"></span><span style="font: 800 28px/1 'Plus Jakarta Sans', 'DM Sans', sans-serif; letter-spacing: -0.04em; color: #0B1930">04</span><span class="k" style="color: #0B1930">Quem está por trás</span></p>
 <h2 data-rv style="--d: 100ms; font-size: clamp(46px, 7.4vw, 116px); line-height: 1.02; letter-spacing: -0.04em; word-spacing: 0.08em; margin: 24px 0 64px">Somos a SBR Consult<span style="color: #1468E8">.</span></h2>
 <div data-rv style="--d: 250ms; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr)); gap: 24px 64px; padding-top: 32px; border-top: 1px solid #0B1930">
 <p style="font-size: 19px; line-height: 1.7; color: #2B3A4D">Uma empresa que acredita na tecnologia como ferramenta de transformação. Desenvolvemos soluções digitais orientadas às necessidades de quem está à frente de um negócio.</p>
@@ -197,7 +202,7 @@ img{max-width:100%}
 <section id="contato" style="background: #1259C7; color: #fff">
 <div class="w" style="padding-top: 104px; padding-bottom: 104px; display: flex; flex-wrap: wrap; align-items: center; gap: 40px 72px">
 <div data-rv style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
-<p class="k">Fale com a SBR</p>
+<p class="chap" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px"><span aria-hidden="true" class="chap-b" style="width: 22px; height: 34px; border: 4px solid #9EE0FC; border-left: 0; border-radius: 0 10px 10px 0"></span><span style="font: 800 28px/1 'Plus Jakarta Sans', 'DM Sans', sans-serif; letter-spacing: -0.04em; color: #fff">05</span><span class="k" style="color: #fff">Fale com a SBR</span></p>
 <h2 style="font-size: clamp(40px, 5vw, 76px); line-height: 1.08; letter-spacing: -0.04em; word-spacing: 0.08em">Uma boa conversa pode abrir grandes caminhos.</h2>
 <p style="font-size: 18px; line-height: 1.7">Quer conversar sobre nossos produtos, oportunidades ou parcerias? Prepare uma mensagem para nossa equipe.</p>
 </div>
